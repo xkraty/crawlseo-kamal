@@ -1,0 +1,5 @@
+# Secrets: .env holds the registry token, DB password, and OAuth credentials.
+# Match every variant (.env.production, .env.local, ...), not just bare .env.
+.env
+.env.*
+!.env.example

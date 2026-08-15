@@ -1,0 +1,48 @@
+service: crawlseo
+
+image: <username>/crawlseo
+
+servers:
+  web:
+
+proxy:
+  ssl: true
+  app_port: 3000
+  healthcheck:
+    path: /api/health
+
+registry:
+  server: ghcr.io
+  username:
+    - KAMAL_REGISTRY_USERNAME
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+env:
+  clear:
+    NODE_ENV: production
+    NEXTAUTH_URL: "https://crawlseo.yourdomain.com"
+    AUTH_TRUST_HOST: "true"
+  secret:
+    - DATABASE_URL
+    - NEXTAUTH_SECRET
+    - APP_SECRET
+    - GOOGLE_CLIENT_ID
+    - GOOGLE_CLIENT_SECRET
+
+accessories:
+  db:
+    image: postgres:18-alpine
+    roles:
+      - web
+    env:
+      clear:
+        POSTGRES_USER: crawlseo
+        POSTGRES_DB: crawlseo
+      secret:
+        - POSTGRES_PASSWORD
+    directories:
+      - data:/var/lib/postgresql
+
+builder:
+  arch: amd64

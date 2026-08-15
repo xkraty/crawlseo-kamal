@@ -1,0 +1,6 @@
+servers:
+  web:
+    - crawlseo.yourdomain.com
+
+proxy:
+  host: crawlseo.yourdomain.com
