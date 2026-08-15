@@ -7,10 +7,11 @@ permissions:
 on:
   release:
     types: [published]
-  schedule:
-    # Daily. The Dockerfile tracks ghcr.io/crawlseo/crawlseo:latest, so a
-    # scheduled rebuild is how this instance picks up new upstream releases.
-    - cron: "0 7 * * *"
+  # Commented out in the template: a public template has no credentials, so a
+  # daily run would fail every night for anyone who uses it. Uncomment in your
+  # own deploy repo to pick up new upstream images automatically.
+  # schedule:
+  #   - cron: "0 7 * * *"
   workflow_dispatch:
     inputs:
       environment:
